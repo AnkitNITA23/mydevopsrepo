@@ -69,3 +69,6 @@ subject claim:
 `repo:AnkitNITA23@159241905/mydevopsrepo@1512068237:environment:production`.
 These identifiers are variables, not secrets; never add publish-profile XML
 or other credentials to the repository.
+
+After a successful deployment, use the Application URL shown in the Deploy job
+and check `/health` and `/api/status` to verify the running service.
