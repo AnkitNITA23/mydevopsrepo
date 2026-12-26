@@ -44,7 +44,7 @@ tests the application, and then deploys the package to Azure App Service.
 
 The workflow in `.github/workflows/ci-cd-pipeline.yml` runs tests on pushes and
 pull requests to `main`. A successful push to `main` also deploys to Azure App
-Service. Create a Linux App Service configured for Node.js 20; the workflow
+Service. Create a Linux App Service configured for Node.js 24; the workflow
 starts it with `npm start`.
 
 Before the first deployment, create a GitHub environment named `production` and
