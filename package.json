@@ -1,0 +1,17 @@
+{
+  "name": "mydevopsrepo",
+  "version": "1.0.0",
+  "description": "A lightweight Node.js service with health and status endpoints",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
