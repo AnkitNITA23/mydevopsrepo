@@ -54,6 +54,14 @@ function createServer() {
       return;
     }
 
+    if (pathname === "/about") {
+      sendJson(response, 200, {
+        name: "DevOps Sample Service",
+        purpose: "A demo app deployed automatically with GitHub Actions",
+      });
+      return;
+    }
+
     sendJson(response, 404, { error: "Not found" });
   });
 }
