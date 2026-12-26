@@ -63,7 +63,9 @@ or a long-lived Azure credential. Before the first deployment:
    - `AZURE_TENANT_ID`: the Microsoft Entra tenant ID
    - `AZURE_SUBSCRIPTION_ID`: the Azure subscription ID
 
-Configure the federated credential subject for the GitHub repository's
-`production` environment (`repo:AnkitNITA23/mydevopsrepo:environment:production`).
+Configure the federated credential for the GitHub repository's `production`
+environment. GitHub uses immutable owner and repository IDs in this repository's
+subject claim:
+`repo:AnkitNITA23@159241905/mydevopsrepo@1512068237:environment:production`.
 These identifiers are variables, not secrets; never add publish-profile XML
 or other credentials to the repository.
