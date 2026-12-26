@@ -47,12 +47,23 @@ pull requests to `main`. A successful push to `main` also deploys to Azure App
 Service. Create a Linux App Service configured for Node.js 24; the workflow
 starts it with `npm start`.
 
-Before the first deployment, create a GitHub environment named `production` and
-configure:
+The workflow uses OpenID Connect (OIDC), so it does not need a publish profile
+or a long-lived Azure credential. Before the first deployment:
 
-- The `AZURE_WEBAPP_NAME` environment variable with the App Service name
-- The `AZURE_WEBAPP_PUBLISH_PROFILE` environment secret with the app's publish
-  profile XML
+1. Create a user-assigned managed identity in Azure.
+2. Add a federated credential to that identity for this GitHub repository and
+   the `production` environment. Use the GitHub Actions issuer
+   `https://token.actions.githubusercontent.com` and audience
+   `api://AzureADTokenExchange`.
+3. Assign the identity the **Website Contributor** role on the App Service.
+4. Create or open the GitHub environment named `production` and add these
+   environment variables:
+   - `AZURE_WEBAPP_NAME`: the App Service name
+   - `AZURE_CLIENT_ID`: the managed identity's client ID
+   - `AZURE_TENANT_ID`: the Microsoft Entra tenant ID
+   - `AZURE_SUBSCRIPTION_ID`: the Azure subscription ID
 
-The publish profile is a credential; add it only in GitHub's environment
-secrets, not in the repository or workflow file.
+Configure the federated credential subject for the GitHub repository's
+`production` environment (`repo:AnkitNITA23/mydevopsrepo:environment:production`).
+These identifiers are variables, not secrets; never add publish-profile XML
+or other credentials to the repository.
